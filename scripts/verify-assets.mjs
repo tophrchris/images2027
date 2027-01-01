@@ -21,7 +21,7 @@ export function assertAssetPath(relativePath) {
   const researchFilm = /^research\/surveys\/[a-f0-9]{64}\/films\/105\/[a-z0-9-]+\.mp4$/.test(relativePath);
   const artemisFilm = /^gallery\/images\/[a-f0-9]{64}\/films\/105\/story-(?:(?:film|motion|path|pixels|glare)(?:-portrait)?|film-720)\.mp4$/.test(relativePath);
   const seleneFilm = /^research\/films\/[a-f0-9]{64}\/selene\/(?:(?:scrub\/)?M45-(?:4x5|9x16|16x9)-(?:clean|annotated)|aircraft|cadence|chronological|jump|layers|pointing|reflection)\.mp4$/.test(relativePath);
-  if (!metadataFiles.has(relativePath) && !/^videos\/[a-f0-9]{64}\.mp4$/.test(relativePath) && !seleneFilm && !researchFilm && !artemisFilm && !webExtensions.has(path.posix.extname(relativePath).toLowerCase()) && !vipsMetadata) {
+  if (!metadataFiles.has(relativePath) && !/^videos\/[a-f0-9]{64}\.(?:mp4|m4a)$/.test(relativePath) && !seleneFilm && !researchFilm && !artemisFilm && !webExtensions.has(path.posix.extname(relativePath).toLowerCase()) && !vipsMetadata) {
     throw new Error(`Only web images and derived metadata may be published: ${relativePath}`);
   }
 }
